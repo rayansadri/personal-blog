@@ -1,0 +1,39 @@
+/* Compact dark partner wall, isolated from the rest of the page. */
+.igc { padding:48px 32px; background:#fff; color:#20221f; }
+.igc-inner { max-width:1120px; display:block; }
+.igc-head { position:static; display:grid; grid-template-columns:1fr 280px; gap:12px 36px; align-items:end; margin-bottom:24px; }
+.igc-eyebrow { grid-column:1 / -1; font-size:10px; letter-spacing:0; color:#73796f; }
+.igc-title { font-size:38px; line-height:1.08; letter-spacing:0; text-wrap:initial; font-weight:400; }
+.igc-sub { font-size:14px; line-height:1.65; max-width:280px; color:#73796f; }
+.igc-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; padding:1px; background:#343834; }
+.igc-cell:nth-child(even) { translate:none; }
+.igc-link { height:118px; aspect-ratio:auto; padding:16px 10px 22px; flex-direction:column; gap:9px; background:#1c1f1c; color:#f3f4ef; transition:background .25s; }
+.igc .igc-logo { width:110px; height:40px; max-width:100%; object-fit:contain; border-radius:0; filter:brightness(0) invert(1); }
+.igc .igc-logo[src$="people-make-things.png"] { width:150px; }
+.igc .igc-logo[src$="overmind.svg"],
+.igc .igc-logo[src$="fonzi.png"],
+.igc .igc-logo[src$="loglog.svg"],
+.igc .igc-logo[src$="scope.svg"],
+.igc .igc-logo[src$="corgi.svg"] { filter:none; }
+.igc-name { font-size:10px; line-height:1.3; text-align:center; color:#b1b8af; }
+.igc-cat { font:9px/1.3 var(--igc-mono); text-transform:none; letter-spacing:0; left:10px; right:10px; bottom:8px; color:#b1b8af; }
+.igc-go { font-size:12px; top:10px; right:12px; }
+.igc-link::after { display:none; }
+.igc-link:hover,.igc-link:focus-visible { background:#2c322c; transform:none; box-shadow:none; }
+.igc-link:focus-visible { outline:2px solid #bed7ad; outline-offset:-2px; }
+.igc-link:hover .igc-logo,.igc-link:focus-visible .igc-logo { transform:translateY(-3px); }
+.igc.igc-js .igc-link,.igc.igc-js .igc-cell.igc-in .igc-link { opacity:1; clip-path:none; transition:background .25s; transition-delay:0s; }
+@media(max-width:900px) { .igc-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) {
+ .igc { padding:40px 20px; }
+ .igc-head { display:flex; gap:16px; align-items:start; margin-bottom:24px; }
+ .igc-title { font-size:30px; }
+ .igc-sub { max-width:310px; }
+ .igc-link { height:104px; padding:14px 6px; }
+ .igc .igc-logo { width:76px; height:34px; }
+ .igc-name { font-size:9px; }
+ .igc-cat { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .igc.igc-js .igc-cell.igc-in .igc-link,.igc-link,.igc-logo { transition:none; }
+}
