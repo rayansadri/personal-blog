@@ -277,9 +277,23 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:
   .seg{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .e .dt{margin-left:0;flex-basis:100%;order:-1}
 }
+html:has(#demo[open]){overflow:hidden}
+#demo{width:min(1040px,96%);height:min(880px,92dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #393939;border-radius:8px;background:#151515;color:var(--ink)}
+#demo[open]{display:flex;flex-direction:column;animation:demo-in .22s ease-out}
+#demo::backdrop{background:rgb(0 0 0 / .78)}
+#demo header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 18px;border-bottom:1px solid #333;font:500 14px var(--sans)}
+#demo button{width:44px;height:44px;color:inherit;background:none;border:none;font-size:24px;cursor:pointer}
+#demo button:hover{color:var(--acc)}
+#demo iframe{width:100%;flex:1;min-height:0;border:0}
+#demo.terminal{width:min(760px,96%);height:min(456px,92dvh);border-radius:8px}
+@keyframes demo-in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:640px){#demo{width:100%;height:100dvh;border:0;border-radius:0}}
 </style>
 </head>
 <body>
+<dialog id="demo" aria-labelledby="demo-title">
+  <header><span id="demo-title"></span><button type="button" aria-label="Close project" autofocus>&times;</button></header>
+</dialog>
 <div class="wrap">
 <div class="top"><span><b>~/rayan-sadri</b>/<span class="cur"></span></span><span class="clk" aria-label="Toronto and New York, local time"><span class="cty"><svg class="lmk lmk--cn" viewBox="0 0 16 96" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 0h2v13h-2zM7 14h2v4h-2zM6 13h3v1h-3zM6 18h4v10h-4zM6 39h4v7h-4zM2 28h11v2h-11zM2 30h12v1h-12zM2 35h12v1h-12zM2 38h12v1h-12zM1 31h13v1h-13zM0 32h16v2h-16zM1 34h14v1h-14zM1 36h14v2h-14zM5 46h5v3h-5zM5 49h6v19h-6zM4 68h7v8h-7zM4 76h8v15h-8zM3 91h9v5h-9z"/></svg>TOR</span><span>·</span><span class="cty"><svg class="lmk lmk--ny" viewBox="0 0 23 96" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h1v2h-1zM5 19h1v1h-1zM5 22h1v2h-1zM5 31h1v1h-1zM5 44h1v1h-1zM5 66h1v1h-1zM3 3h2v2h-2zM3 11h2v2h-2zM3 29h2v1h-2zM3 41h2v1h-2zM2 5h4v2h-4zM2 8h4v2h-4zM2 27h4v1h-4zM2 81h4v4h-4zM4 13h1v4h-1zM4 33h1v3h-1zM4 40h1v1h-1zM4 42h1v1h-1zM4 20h2v2h-2zM4 32h2v1h-2zM4 39h2v1h-2zM4 45h2v2h-2zM4 63h2v1h-2zM8 21h5v1h-5zM7 22h6v1h-6zM7 23h7v1h-7zM3 24h1v1h-1zM3 30h1v1h-1zM6 24h2v1h-2zM6 36h2v1h-2zM6 52h2v1h-2zM11 24h2v2h-2zM11 27h2v1h-2zM11 35h2v2h-2zM11 54h2v2h-2zM2 25h2v2h-2zM6 25h1v1h-1zM6 42h1v2h-1zM5 26h2v1h-2zM5 38h2v1h-2zM5 53h2v1h-2zM10 26h3v1h-3zM10 37h3v2h-3zM10 56h3v1h-3zM2 28h1v1h-1zM8 28h1v1h-1zM8 60h1v1h-1zM12 28h1v2h-1zM12 33h1v2h-1zM12 51h1v3h-1zM8 29h2v1h-2zM8 34h2v1h-2zM8 53h2v1h-2zM7 30h3v1h-3zM7 46h3v1h-3zM10 32h1v1h-1zM10 51h1v1h-1zM9 33h1v1h-1zM9 61h1v1h-1zM9 81h1v4h-1zM14 33h1v1h-1zM14 58h1v1h-1zM14 34h2v1h-2zM14 41h2v1h-2zM7 35h2v1h-2zM15 35h1v2h-1zM18 35h3v1h-3zM18 36h5v1h-5zM5 37h3v1h-3zM17 37h5v1h-5zM17 38h6v1h-6zM10 39h2v1h-2zM16 39h6v1h-6zM7 40h1v2h-1zM7 63h1v1h-1zM9 40h3v3h-3zM9 62h3v2h-3zM15 40h6v1h-6zM17 41h3v1h-3zM14 42h3v5h-3zM14 54h3v1h-3zM18 42h2v1h-2zM8 43h3v2h-3zM18 43h1v1h-1zM7 45h4v1h-4zM6 47h4v3h-4zM14 47h4v1h-4zM14 51h4v1h-4zM14 53h4v1h-4zM13 48h5v1h-5zM12 49h6v2h-6zM6 50h3v2h-3zM9 52h2v1h-2zM9 80h2v1h-2zM14 52h5v1h-5zM5 54h5v1h-5zM5 55h4v1h-4zM4 56h5v1h-5zM4 57h4v2h-4zM4 61h4v1h-4zM9 57h4v2h-4zM16 58h1v1h-1zM4 59h6v1h-6zM13 59h4v1h-4zM4 60h3v1h-3zM4 62h3v1h-3zM12 60h2v1h-2zM15 60h3v5h-3zM11 61h1v1h-1zM13 61h1v3h-1zM13 81h1v4h-1zM6 64h8v1h-8zM5 65h9v1h-9zM15 65h4v1h-4zM7 66h9v1h-9zM3 67h16v1h-16zM3 68h17v1h-17zM1 70h20v3h-20zM0 74h23v4h-23zM2 79h19v1h-19zM2 85h19v11h-19zM2 80h5v1h-5zM12 80h3v1h-3zM16 80h5v1h-5zM17 81h4v4h-4z"/></svg>NYC</span><span id="clock">--:--</span></span></div>
 
@@ -318,9 +332,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:
 
 <footer><span>~/ Toronto ↔ NYC</span><span>redesign concept · local only</span></footer>
 </div>
-<nav class="vsw" aria-label="Preview versions (dev only, remove before launch)"><a href="../a-manual/" data-v="a">A · Manual</a><a href="../b-objects/" data-v="b">B · Objects</a><a href="../c-soft/" data-v="c">C · Soft</a><a href="../d-soft-mono/" data-v="d">D · Soft+</a><a href="../e-minimal/" data-v="e">E · Minimal</a></nav>
-<style>.vsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;gap:2px;padding:3px;border-radius:999px;background:#111;font:500 11px/1 ui-monospace,Menlo,monospace}.vsw a{color:#aaa;padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}.vsw a.on{background:#fff;color:#000}</style>
-<script>document.querySelectorAll('.vsw a').forEach(a=>{if(a.dataset.v===document.documentElement.dataset.v)a.classList.add('on')})</script>
 <script>
 const PORTRAIT='https://rayansadri.com/assets/rayan-portrait-orange-v2.png';
 const LINKS={call:'https://calendly.com/rynsdri/30min',partner:'https://rayansadri.com/partnerships/',carez:'https://rayansadri.com/work/carez-ai/',email:'mailto:rynsdri@gmail.com',li:'https://linkedin.com/in/ray-sadri/',x:'https://twitter.com/rayansadri',gh:'https://github.com/rayansadri',scholar:'https://scholar.google.com/scholar?q=Rayan+Sadri'};
@@ -468,7 +479,7 @@ $('#seg').innerHTML=FL.map((f,i)=>`<button type="button" data-f="${f}" aria-pres
 const entry=(p,i)=>{
   const bl=p.d.split(' / ').map(b=>`<li>${esc(b)}</li>`).join('')+(p.link?`<li><a href="${esc(p.link)}" target="_blank" rel="noopener">case study ↗</a></li>`:'');
   const pl=p.L.map((s,j)=>`${j?'<s>→</s>':''}<span style="--j:${j}"${s[1]?' class="k"':''}>${esc(s[0].toLowerCase())}</span>`).join('');
-  return `<article class="re" id="w-${p.id}" style="--i:${i}"><button class="rh" type="button" aria-expanded="false"><span class="idx">${p.idx}</span><span class="nm">${esc(p.n)}</span><span class="lead"></span><span class="rl">${esc(p.tag)}</span><i class="pm" aria-hidden="true">+</i></button><div class="pipe"><div><div class="in"><div class="viz" data-id="${p.id}" aria-label="Illustration of how ${esc(p.n)} works"></div><ul class="bul">${bl}</ul></div></div></div></article>`};
+  return `<article class="re" id="w-${p.id}" style="--i:${i}"><button class="rh" aria-haspopup="dialog" type="button" aria-expanded="false"><span class="idx">${p.idx}</span><span class="nm">${esc(p.n)}</span><span class="lead"></span><span class="rl">${esc(p.tag)}</span><i class="pm" aria-hidden="true">+</i></button><div class="pipe"><div><div class="in"><div class="viz" data-id="${p.id}" aria-label="Illustration of how ${esc(p.n)} works"></div><ul class="bul">${bl}</ul></div></div></div></article>`};
 function renderPJ(f){
   let i=0;
   const L=PJ.filter(p=>f==='all'||p.g===f);
@@ -495,7 +506,33 @@ function runViz(v){
   timers.set(v,T);
 }
 const tog=(el,on)=>{const o=el.classList.toggle('open',on);const b=el.querySelector('.rh,.er');if(b)b.setAttribute('aria-expanded',o);const v=el.querySelector('.viz');if(v){if(o)runViz(v);else{(timers.get(v)||[]).forEach(clearTimeout);v.classList.remove('run')}}return o};
-$('#pj').addEventListener('click',e=>{const b=e.target.closest('.rh');if(b)tog(b.parentElement)});
+const demo = $('#demo');
+// Embedded documents have their own keyboard event scope.
+function bindDemoEscape(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  doc.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented) demo.close();
+  });
+  doc.querySelectorAll('iframe').forEach(bindDemoEscape);
+}
+demo.querySelector('button').onclick = () => demo.close();
+demo.addEventListener('click', e => {
+  if (e.target === demo) demo.close();
+});
+demo.addEventListener('close', () => demo.querySelector('iframe')?.remove());
+$('#pj').addEventListener('click', e => {
+  const row = e.target.closest('.rh');
+  if (!row) return;
+  const id = row.parentElement.id.slice(2);
+  demo.classList.toggle('terminal', ['visa','price','bots'].includes(id));
+  const frame = document.createElement('iframe');
+  frame.addEventListener('load', () => bindDemoEscape(frame));
+  frame.title = $('#demo-title').textContent = row.querySelector('.nm').textContent;
+  frame.src = id === 'spend' ? 'assets/spendlens-showcase.html' : 'project-demo.html#' + id;
+  demo.append(frame);
+  demo.showModal();
+});
 document.querySelectorAll('.xa').forEach(x=>x.addEventListener('click',()=>{const on=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',on);x.textContent=on?'collapse all':'expand all';document.querySelectorAll(x.dataset.x==='pj'?'#pj .re':'#log .e').forEach(el=>tog(el,on))}));
 renderPJ('all');
 

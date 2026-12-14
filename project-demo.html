@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Project demo</title>
+<link rel="stylesheet" href="assets/ui-2026-09-30/site-update.css">
+<link rel="stylesheet" href="assets/local-work.css">
+<link rel="stylesheet" href="assets/ucp-inspector.css">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#111315; color:#eee; font:14px/1.5 system-ui,sans-serif }
+  .ui-modern { --text:#eee; --surface:#16181c; --muted:#abaeb5; --line:#303237; --line-strong:#43464b; --blue:#88acff; --bg:#111315 }
+  .ui-modern .wl-panel.wide { width:100%; max-width:none; margin:0 }
+  .ui-modern .wl-art { margin:0; border:0; border-radius:0 }
+</style>
+<main class="ui-modern">
+  <div class="wl-panel open"><div class="wl-art"><div class="wl-body" id="preview"></div></div></div>
+</main>
+<script src="assets/portfolio-local.js"></script>
+<script>
+  // Reuse the original portfolio components and their own interactive state.
+  const projectKey = location.hash.slice(1);
+  const aliases = { nlp:'nlp-audit', mcp:'gtm-mcp', ucp:'ucp-inspector', bots:'sneakers' };
+  const project = [...r6, ...s6].find(item => item.id === (aliases[projectKey] || projectKey));
+  if (project) {
+    document.title = project.title;
+    document.querySelector('.wl-panel').classList.toggle('wide', !!project.wide);
+    L4(document.getElementById('preview')).render(project.body());
+  }
+</script>
+</html>
