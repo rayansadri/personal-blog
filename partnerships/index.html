@@ -389,20 +389,36 @@ a { color:inherit; }
 .card .k { font-size:12px; opacity:1; color:var(--muted); }
 .card.dark .k { color:#ffffffbf; }
 .hero h1 .tail, .hero h1 .tail .w { color:var(--muted); }
-.igc { --igc-ink:#f5f2f4; --igc-muted:#b5aeb4; background:#171417; border-top-color:#353035; }
-.igc-inner, .igc-cell, .igc-head { border-color:#353035; }
-.igc-head { background:#171417; }
-.igc-link { background:#1d191d; }
-.igc-brand-name { color:var(--igc-ink); }
+.igc { --igc-ink:#faf9f8; --igc-muted:#aba8ac; --rule:#ffffff18; background:#121113; border:0; padding-block:56px; }
+.igc-inner { max-width:1120px; border:0; grid-auto-rows:168px; }
+.igc-head,.igc-cell { border:0; background:transparent; }
+.igc-head { outline:1px solid var(--rule); }
+.igc-head::before,.igc-head::after { content:none; }
+.igc-link { background:transparent; padding:24px 16px; opacity:.88; transition:opacity .25s,background .25s; }
+.igc-brand { flex-direction:row; gap:9px; }
+.igc-brand-name { font-size:19px; font-weight:600; color:var(--igc-ink); white-space:nowrap; }
+.igc-brand--treg .igc-brand-name { font-size:24px; }
+.igc-logo { height:calc(var(--h,56px) * .54); max-width:74%; }
+.igc-brand .igc-logo { height:34px; max-width:30%; }
+.igc-brand .igc-logo[src$="fish-audio-tight.svg"] { height:18px; max-width:36%; }
+.igc-logo[src$="natura-wordmark.png"] { height:38px; }
+.igc-logo[src$="plek.svg"] { height:48px; }
+.igc-logo[src$="amplitude.svg"] { height:27px; }
+.igc-logo[src$="sol.svg"] { height:44px; }
+.igc-logo[src$="whitecircle.svg"] { height:20px; }
+.igc-logo[src$="distributed.svg"] { height:60px; }
+.igc .igc-link .igc-logo[src$="scope.svg"] { filter:grayscale(1) invert(1); }
+.igc-backers img { filter:grayscale(1); }
 .igc-cat, .igc-go { color:var(--igc-muted); }
-.igc-link:hover, .igc-link:focus-visible { background:#2b2229; }
+.igc-link:hover, .igc-link:focus-visible { background:#ffffff06; opacity:1; }
+.igc-link:is(:hover,:focus-visible) .igc-logo { transform:none; }
 .igc .igc-logo, .igc .igc-link:hover .igc-logo, .igc .igc-link:focus-visible .igc-logo { filter:brightness(0) invert(1); }
 .igc .igc-logo--tile, .igc .igc-link:hover .igc-logo--tile,
 .igc .igc-logo[src$="loglog.svg"], .igc .igc-link:hover .igc-logo[src$="loglog.svg"] { filter:grayscale(1); }
 .igc-link:focus-visible { outline-color:#eee5eb; }
 .igc-head { gap:14px; padding:24px; }
 .igc .igc-title { font-size:48px; }
-.igc-backers { padding-top:12px; border-top:1px solid #40333e; width:min(100%,300px); }
+.igc-backers { padding-top:12px; border-top:1px solid var(--rule); width:min(100%,300px); }
 .igc-backers p { margin:0 0 10px; font-size:10px; color:var(--igc-muted); }
 .igc-backers > div { display:flex; justify-content:center; align-items:center; gap:24px; }
 .igc-backers a { display:inline-flex; align-items:center; gap:7px; color:#f5f2f4; text-decoration:none; font-size:12px; min-height:28px; }
@@ -439,8 +455,15 @@ a { color:inherit; }
 .svc-cadence { display:flex; align-items:center; flex-wrap:wrap; gap:14px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .svc-cadence strong { font:500 24px var(--display); }
 @media(max-width:800px) {
- .igc-inner { grid-template-rows:380px; }
- .igc-head { grid-row:1; }
+ .igc-inner { grid-template-rows:auto; grid-auto-rows:110px; }
+ .igc-head { grid-row:1; outline:none; border-bottom:1px solid var(--rule); padding-bottom:32px; }
+ .igc-link { padding:12px 6px; }
+ .igc-brand { gap:6px; }
+ .igc-brand-name { font-size:15px; }
+ .igc-brand .igc-logo { height:26px; }
+ .igc-cat,.igc-go { display:none; }
+ .igc-logo { max-width:80%; }
+ .igc { padding:24px 12px; }
 }
 @media(max-width:620px) {
  #services .svc { grid-template-columns:1fr; }
@@ -739,7 +762,7 @@ a { color:inherit; }
     try {
       var exit = outgoing.animate([
         { transform:'rotateX(0deg)', opacity:1 },
-        { transform:'rotateX(-90deg)', opacity:0 }
+        { transform:'translateY(-8px) rotateX(-32deg)', opacity:0 }
       ], { duration:280, easing:'ease-in', fill:'forwards' });
       animations = [exit];
       await exit.finished;
@@ -749,7 +772,7 @@ a { color:inherit; }
       pool.push(outgoing);
       exit.cancel();
       var enter = incoming.animate([
-        { transform:'rotateX(90deg)', opacity:0 },
+        { transform:'translateY(8px) rotateX(32deg)', opacity:0 },
         { transform:'rotateX(0deg)', opacity:1 }
       ], { duration:420, easing:'cubic-bezier(.16,1,.3,1)' });
       animations = [enter];
