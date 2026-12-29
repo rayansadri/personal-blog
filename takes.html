@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takes · Rayan Sadri</title>
+<meta name="description" content="Selected posts by Rayan Sadri on founders, technology and AI.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#101214;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--muted:#596570;--line:#e7eaee;--blue:#0878c3}
+main{max-width:630px;margin:auto;min-height:100vh;border-inline:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+header{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:3;background:#fffffff2;backdrop-filter:blur(16px);padding:9px 14px}
+h1,h2,p{margin:0}
+h1{font-size:20px;line-height:1.25}
+small,.muted,time{color:var(--muted)}
+small{font-size:13px}
+.tool{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;flex:none}
+.tool:hover{background:#edf4fa}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+header .icon{width:22px;height:22px}
+.x{margin-left:auto;font-size:24px;padding:4px 9px}
+.profile{padding:18px 22px 12px}
+.identity{display:flex;align-items:end;justify-content:space-between;margin-bottom:10px}
+.identity>img{border-radius:50%;border:4px solid white;width:104px;background:white}
+.follow{display:flex;align-items:center;gap:6px;background:#101214;color:white;padding:9px 16px;border-radius:24px;font-size:14px;font-weight:600;margin-bottom:4px}
+.follow:hover{background:#343638}
+.follow img{filter:invert(1);width:16px}
+h2{font-size:22px;line-height:1.2}
+.bio{margin:12px 0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted)}
+.stats b{color:#101214}
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav button{flex:1;padding:15px 0;font-size:14px;font-weight:500;color:var(--muted)}
+nav button:hover,article:hover{background:#f7f9fa}
+nav [aria-pressed=true]{color:#101214;font-weight:650}
+nav span{position:relative}
+nav [aria-pressed=true] span:after{content:"";position:absolute;bottom:-16px;left:0;right:0;background:#139cf2;height:4px;border-radius:4px}
+article{display:flex;gap:12px;position:relative;padding:19px 20px 9px;border-bottom:1px solid var(--line);transition:background .16s}
+.avatar{border-radius:50%;width:42px;height:42px}
+.body{flex:1;min-width:0}
+.author{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:14px}
+.author strong{font-size:15px}
+.post{display:block}
+.post::after{content:"";position:absolute;inset:0}
+.post p{margin:6px 0;font-size:16px;line-height:1.45;text-wrap:pretty}
+.topic{color:var(--blue);font-size:13px}
+.post:hover .topic{text-decoration:underline}
+.metrics,.metric{display:flex;align-items:center}
+.metrics{margin-top:6px;color:var(--muted);font-size:13px;gap:18px}
+.metric{gap:5px;font-variant-numeric:tabular-nums}
+.metrics .icon{opacity:.63}
+.actions{display:flex;gap:2px;margin-left:auto;position:relative}
+.actions [aria-pressed=true],.actions button:hover{background:#e3f3ff}
+.actions [aria-pressed=true] img,.actions button:hover img{opacity:1;filter:invert(40%) sepia(90%) saturate(1500%) hue-rotate(170deg)}
+.empty{text-align:center;color:var(--muted);padding:45px 12px}
+footer{text-align:center;padding:32px 12px 64px;font-size:14px}
+footer a:hover{color:var(--blue)}
+#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#101214;color:white;border-radius:8px;padding:10px 18px;z-index:5;white-space:nowrap}
+@media(max-width:550px){
+ main{border:0}.profile{padding-inline:16px}.identity>img{width:84px}
+ article{padding:16px 12px 8px;gap:9px}.avatar{width:34px;height:34px}
+ .author{font-size:12px;gap:4px}.author strong{font-size:14px}.post p{font-size:15px}
+ .metrics{gap:10px;font-size:12px}.metric{gap:3px}.follow{font-size:13px}
+}
+@media(max-width:370px){.author .muted,.metric .unit{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="tool" href="index.html" aria-label="Back to portfolio" title="Back to portfolio"><img class="icon" alt="" src="assets/takes/arrow-left.svg"></a>
+    <div><h1>Takes</h1><small>Selected posts on X</small></div>
+    <a class="x" href="https://x.com/rayansadri" target="_blank" rel="noopener" title="Open X profile" aria-label="Open X profile">𝕏</a>
+  </header>
+  <div class="profile">
+    <div class="identity">
+      <img alt="Rayan Sadri" src="assets/rayan-portrait-orange-v2.png">
+      <a class="follow" href="https://x.com/rayansadri" target="_blank" rel="noopener">View on X <img alt="" src="assets/takes/arrow-up-right.svg"></a>
+    </div>
+    <h2>Rayan Sadri</h2>
+    <a class="muted" href="https://x.com/rayansadri" target="_blank" rel="noopener">@rayansadri</a>
+    <p class="bio">I write about who’s building, who’s funding, and who’s winning in AI.</p>
+    <div class="stats"><span><b>20M</b> impressions on X</span><span><b>5.5M</b> views on my top post</span></div>
+  </div>
+  <nav aria-label="Post filters">
+    <button aria-pressed="true" data-view="top"><span>Top takes</span></button>
+    <button aria-pressed="false" data-view="latest"><span>Latest</span></button>
+    <button aria-pressed="false" data-view="saved"><span>Saved</span></button>
+  </nav>
+  <div id="feed"></div>
+  <footer><a href="index.html">← Back to Rayan’s portfolio</a></footer>
+</main>
+<div role="status" id="notice"></div>
+<script>
+  // Local excerpts and metric snapshots, not a live X integration.
+  const posts=[
+    {"id":"2033341188434960748","topic":"LinkedIn","date":"Mar 15, 2026","excerpt":"the cleanest LinkedIn profile I’ve ever seen","views":"5.5M","likes":"94K"},
+    {"id":"2126175667704205489","topic":"The Intel story","date":"Nov 27, 2026","excerpt":"turns out he’s spent 12 years at Intel Toronto working on insanely low-level GPU engineering, holds multiple patents","views":"1.6M","likes":null},
+    {"id":"2127049738784477550","topic":"AI","date":"Nov 29, 2026","excerpt":"My brain is genuinely fried from consuming tech takes.","views":"150K","likes":null},
+    {"id":"2073458872195424626","topic":"Founder career paths","date":"Jul 4, 2026","excerpt":"There are some crazy exceptions tho","views":"805.1K","likes":"3K"},
+    {"id":"2116618849521119545","topic":"Cancer research","date":"Oct 31, 2026","excerpt":"Dude lost his dad Steve Jobs to cancer when he was 20 and ended up building a $1B+ fund focused on fighting cancer…","views":"510.5K","likes":"8.1K"},
+    {"id":"2033696904081449212","topic":"Trying an AI agent","date":"Mar 16, 2026","excerpt":"Tried it out. So the product scans stuff, then it shows Reddit tells me people post about my company, surfaces competitors I already knew about ages ago, wraps it in a dashboard…","views":"396.9K","likes":"2.2K"},
+  ];
+  const storageKey='rayan.takes.saved';
+  const saved=new Set();
+  try{for(const id of JSON.parse(localStorage.getItem(storageKey)||'[]'))saved.add(id)}catch{}
+  const feed=document.querySelector('#feed');
+  const notice=document.querySelector('#notice');
+  let timer;
+  function notify(text){
+    notice.textContent=text;
+    clearTimeout(timer);
+    timer=setTimeout(()=>notice.textContent='',1800);
+  }
+  const views=p=>parseFloat(p.views)*(p.views.endsWith('M')?1000:1);
+  const icon=name=>'<img class="icon" alt="" src="assets/takes/'+name+'.svg">';
+  function render(view){
+    document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+    const list=posts.filter(p=>view!=='saved'||saved.has(p.id));
+    list.sort((a,b)=>view==='latest'?b.id.localeCompare(a.id):views(b)-views(a));
+    feed.replaceChildren();
+    if(!list.length)feed.innerHTML='<p class="empty">No saved takes yet.</p>';
+    for(const p of list){
+      const url='https://x.com/rayansadri/status/'+p.id;
+      const article=document.createElement('article');
+      article.innerHTML=`
+        <img class="avatar" src="assets/rayan-portrait-orange-v2.png" alt="">
+        <div class="body">
+          <a class="post" href="${url}" target="_blank" rel="noopener">
+            <div class="author"><strong>Rayan Sadri</strong><span class="muted">@rayansadri</span><time>· ${p.date}</time></div>
+            <p></p><span class="topic">${p.topic} ↗</span>
+          </a>
+          <div class="metrics">
+            <span class="metric" aria-label="${p.views} views">${icon('chart-no-axes-column')}${p.views} <span class="unit">views</span></span>
+            ${p.likes?'<span class="metric" aria-label="'+p.likes+' likes">'+icon('heart')+p.likes+'</span>':''}
+            <div class="actions">
+              <button class="tool save" aria-pressed="${saved.has(p.id)}" title="Save on this device" aria-label="Save ${p.topic}">${icon('bookmark')}</button>
+              <button class="tool copy" aria-label="Copy post link" title="Copy post link">${icon('link-2')}</button>
+            </div>
+          </div>
+        </div>`;
+      article.querySelector('p').textContent=p.excerpt;
+      const save=article.querySelector('.save');
+      save.onclick=()=>{
+        if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);
+        save.setAttribute('aria-pressed',saved.has(p.id));
+        try{
+          localStorage.setItem(storageKey,JSON.stringify([...saved]));
+          notify(saved.has(p.id)?'Saved on this device':'Removed from saved');
+        }catch{notify('Changes apply to this session only')}
+        if(view==='saved')render(view);
+      };
+      const copy=article.querySelector('.copy');
+      copy.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(url);
+          copy.innerHTML=icon('check');
+          setTimeout(()=>copy.innerHTML=icon('link-2'),1500);
+          notify('Post link copied');
+        }
+        catch{window.prompt('Copy post link',url)}
+      };
+      feed.append(article);
+    }
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>render(b.dataset.view));
+  render('top');
+</script>
+</body>
+</html>
